@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Calculator</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background-color: lightgray;
+}
+
+.calculator {
+    width: 320px;
+    margin: 30px auto;
+    padding: 15px;
+    background-color: #20232f;
+    border-radius: 15px;
+}
+
+input {
+    width: 90%;
+    padding: 15px;
+    margin: 10px;
+    font-size: 18px;
+    text-align: right;
+    background-color: #10121a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+button {
+    height: 50px;
+    margin: 2px;
+    background: #353945;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.operator {
+    background: #292e3c;
+}
+
+.equal {
+    background: #326cf5;
+}
+
+#result {
+    color: white;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<h2 style="color:white">Simple Calculator</h2>
+
+<input id="a" type="number" placeholder="First number"
+       onclick="activeInput='a'">
+
+<input id="b" type="number" placeholder="Second number"
+       onclick="activeInput='b'">
+
+<div class="buttons">
+
+<button onclick="cal('sqrt')">√</button>
+<button onclick="cal('square')">x²</button>
+<button onclick="cal('%')">%</button>
+<button class="operator" onclick="clearInputs()">AC</button>
+
+<button onclick="cal('7')">7</button>
+<button onclick="cal('8')">8</button>
+<button onclick="cal('9')">9</button>
+<button class="operator" onclick="cal('/')">÷</button>
+
+<button onclick="cal('4')">4</button>
+<button onclick="cal('5')">5</button>
+<button onclick="cal('6')">6</button>
+<button class="operator" onclick="cal('*')">×</button>
+
+<button onclick="cal('1')">1</button>
+<button onclick="cal('2')">2</button>
+<button onclick="cal('3')">3</button>
+<button class="operator" onclick="cal('-')">−</button>
+
+<button onclick="cal('0')">0</button>
+<button onclick="cal('.')">.</button>
+<button class="equal" onclick="cal('=')">=</button>
+<button class="operator" onclick="cal('+')">+</button>
+
+</div>
+
+<p id="result">Result:</p>
+
+</div>
+
+<script>
+var activeInput = "a";
+
+function clearInputs() {
+    document.getElementById("a").value = "";
+    document.getElementById("b").value = "";
+    document.getElementById("result").innerHTML = "Result:";
+    activeInput = "a";
+}
+
+function cal(op) {
+    var x = document.getElementById("a").value;
+    var y = document.getElementById("b").value;
+    var a = Number(x);
+    var b = Number(y);
+    var r;
+
+    if ((op >= '0' && op <= '9') || op == '.') {
+        document.getElementById(activeInput).value += op;
+        return;
+    }
+
+    if (x === "" || (y === "" && !['sqrt', 'square'].includes(op))) {
+        r = "Enter required numbers";
+    }
+    else {
+        switch(op) {
+            case '+': r = a + b; break;
+            case '-': r = a - b; break;
+            case '*': r = a * b; break;
+            case '/': r = b == 0 ? "Cannot divide by zero" : a / b; break;
+            case '%': r = b == 0 ? "Cannot divide by zero" : a % b; break;
+            case 'sqrt': r = a < 0 ? "Invalid input" : Math.sqrt(a); break;
+            case 'square': r = a * a; break;
+            case '=': r = a + b; break;
+        }
+    }
+
+    document.getElementById("result").innerHTML = "Result: " + r;
+}
+</script>
+
+</body>
+</html>
