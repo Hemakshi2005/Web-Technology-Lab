@@ -7,9 +7,7 @@ A responsive personal portfolio website showcasing my academic background, techn
 https://the-hemakshi-space.netlify.app
 
 ## 📌 About the Project
-
-HemakshiVerse is a multi-page personal portfolio website developed using HTML, CSS and JavaScript. It provides an overview of my profile as a Computer Science and Engineering undergraduate, including my education, technical skills, projects and achievements.
-The website features a clean design with a soft lavender and white colour theme and a responsive layout.
+This website is a responsive personal portfolio website showcasing my education, technical skills, projects and achievements, built using HTML, CSS and JavaScript.
 
 ## 📄 Website Pages
 
@@ -63,17 +61,7 @@ Assignment 1/
     └── profile image
 ```
 
-## 🚀 How to Run Locally
 
-1. Clone the repository:
-
-   ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
-   ```
-
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in your browser or use the Live Server extension.
-4. Navigate between the Home, Resume and Bio-data pages.
 
 ## ☁️ Deployment
 
